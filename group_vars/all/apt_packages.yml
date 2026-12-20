@@ -51,13 +51,16 @@ apt_base_packages:
   - python3-pip
   - python3-setuptools
   - python3-venv
+  - qemu-guest-agent
   - ripgrep # Rust based grep replacement
   - screen
+  - snapd
   - socat
   - starship # Fast Rust based prompt tool
   - tealdeer # A very fast implementation of tldr in Rust.
   - tmux
   - tree
+  - unattended-upgrades
   - unzip
   - vim
   - virtualenv
