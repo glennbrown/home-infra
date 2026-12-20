@@ -63,6 +63,16 @@
   become: true
   roles:
     - role: glennbrown.mounts
+    - role: glennbrown.docker_compose_generator
+      tags: ["compose"]
+
+# Docker VM (new)
+- hosts: thor
+  become: true
+  roles:
+    - role: glennbrown.mounts
+    - role: ironicbadger.docker_compose_generator
+      tags: ["compose"]
 
 # Tailscale LXC
 - hosts: rufus
@@ -123,14 +133,6 @@
         enabled: true
         state: started
         daemon_reload: true
-
-# Media Collection and Distribution Server (Debian)
-- hosts: thor
-  become: true
-  roles:
-    - role: glennbrown.mounts
-#    - role: ironicbadger.docker-compose-generator
-#      tags: ["compose"]
 
 # Cloud VPS
 - hosts: celtic

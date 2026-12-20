@@ -1,5 +1,8 @@
 ---
 apt_base_packages:
+  - 7zip
+  - 7zip-rar
+  - acl
   - apt-file
   - aptitude
   - bash-completion
@@ -11,20 +14,30 @@ apt_base_packages:
   - curl
   - dialog
   - diceware
+  - diffr # Yet another diff highlighting tool
   - diffutils
-  - fastfetch
-  - findutils
+  - duf # A better df
   - ethtool
+  - eza # ls replacement
+  - fastfetch
+  - fd-find # Fast find replacement
+  - findutils
+  - fio
   - fwupd
-  - htop
+  - fzf # A command-line fuzzy finder
   - gawk
   - git
   - gnupg2
+  - golang
   - htop
-  - iotop
+  - htop
   - iftop
+  - imagemagick
   - inxi
+  - iotop
+  - iperf3
   - jq
+  - just # Command Runner
   - lz4
   - mc
   - nano
@@ -38,27 +51,18 @@ apt_base_packages:
   - python3-pip
   - python3-setuptools
   - python3-venv
-  - p7zip-full
+  - ripgrep # Rust based grep replacement
   - screen
+  - socat
+  - starship # Fast Rust based prompt tool
+  - tealdeer # A very fast implementation of tldr in Rust.
   - tmux
   - tree
-  - wget
+  - unzip
   - vim
   - virtualenv
-  - unzip
+  - wget
   - zip
-  - zsh
-  - zsh-autosuggestions
-  - zsh-syntax-highlighting
-  # Rust Tools
-  - diffr
-  - duf
-  - entr
-  - eza
-  - fd-find
-  - fzf
-  - lsd
-  - just
-  - ripgrep
-  - tealdeer
   - zoxide
+  - zsh
+  - zsh-doc

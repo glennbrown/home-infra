@@ -1,26 +1,19 @@
 ---
+
+# Fail back to legacy sudo since ansible doesn't work with sudo-rs yet
+ansible_become_exe: 'sudo.ws'
+
 # Paths
 appdata_path: "/mnt/appdata"
-media_path: "/mnt/media"
-scratch_path: "/mnt/nvme1/scratch"
-
-# docker_compose_generator_output_path: '/srv/docker'
-
-# Traefik
-traefik_data_path: "/etc/traefik"
+data_path: "/mnt/data"
 
 # Packages
 package_list_host:
   - ffmpeg
-  - fio
   - flac
-  - golang
   - handbrake-cli
-  - imagemagick
-  - iperf3
   - lame
   - mediainfo
-  - socat
   - webp
   - x264
   - x265
@@ -29,7 +22,13 @@ package_list_host:
 # Drive mounts
 automount_drives: true
 drive_mounts:
-  - mountpoint: /mnt/data
+  - mountpoint: "{{ appdata_path }}"
+    device: '/dev/disk/by-id/dm-uuid-LVM-GQECXpA2YyWp04RZ2HZwuKLyhYFK22B0d8hccatZatn031vh07vR92D4TxlHGkme'
+    fstype: ext4
+    options:
+      - "defaults"
+      - "discard"
+  - mountpoint: "{{ data_path }}"
     device: "//yggdrasil/mediastack"
     fstype: cifs
     options:

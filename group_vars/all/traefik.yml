@@ -1,2 +1,0 @@
----
-traefik_acme_email: "{{ cloudflare_account_email }}"

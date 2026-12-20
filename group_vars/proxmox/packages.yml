@@ -5,4 +5,5 @@ package_list_group:
   - intel-microcode
   - nvme-cli
   - nvtop
+  - powertop
   - smartmontools

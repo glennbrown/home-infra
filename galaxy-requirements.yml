@@ -12,15 +12,7 @@ roles:
     version: 8.0.0
   - src: geerlingguy.security
     version: 3.0.0
-  # Alex Kretzschmar's roles
-  - src: ironicbadger.docker_compose_generator
-    version: v2.1.1
-  # Grog roles
-  - src: grog.package
-    version: v1.4.1
 
 collections:
   - name: geerlingguy.mac
     version: 5.0.0
-  - name: artis3n.tailscale
-    version: 1.2.1

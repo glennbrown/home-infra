@@ -7,7 +7,6 @@ ansible_ssh_port: "{{ cloud_ssh_port }}"
 appdata_path: /mnt/appdata
 
 package_list_host:
-- name: acl
 - name: goaccess
 
 # NTP
@@ -157,4 +156,3 @@ nginx_vhosts:
     ssl_certificate_key /etc/letsencrypt/live/{{ public_domain_1 }}/privkey.pem;
     ssl_trusted_certificate /etc/letsencrypt/live/{{ public_domain_1 }}/chain.pem;
     add_header Strict-Transport-Security "max-age=63072000" always;
-    

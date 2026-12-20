@@ -3,21 +3,16 @@
 appdata_path: "/srv/appdata"
 media_path: "/mnt/media"
 download_path: "/srv/downloads"
+docker_compose_generator_output_path: "/srv/docker"
 
 # Traefik
 traefik_data_path: "/etc/traefik"
 
 # grog.package
 package_list_host:
-  - fastfetch
-  - fio
   - flac
-  - golang
-  - imagemagick
-  - iperf3
   - lame
   - mediainfo
-  - socat
   - webp
   - yt-dlp
 
