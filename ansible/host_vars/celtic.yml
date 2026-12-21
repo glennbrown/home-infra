@@ -1,7 +1,7 @@
 ---
 
 # Default ssh port to use
-ansible_ssh_port: "{{ cloud_ssh_port }}"
+# ansible_ssh_port: "{{ cloud_ssh_port }}"
 
 # Docker AppData
 appdata_path: /mnt/appdata

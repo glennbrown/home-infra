@@ -1,9 +1,0 @@
-ansible
-ansible-lint
-argcomplete 
-yamllint
-jmespath
-wheel
-passlib
-requests
-paramiko

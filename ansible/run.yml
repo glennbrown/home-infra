@@ -12,15 +12,6 @@
     - role: base
       tags: ["bootstrap"]
 
-# Proxmox Host Configuration
-- hosts: proxmox
-  become: true
-  roles:
-    - role: glennbrown.proxmox
-      tags: ["bootstrap"]
-    - role: glennbrown.packages
-      tags: ["packages"]
-
 # Configuration for all linux systems
 - name: Linux configuration
   hosts: linux

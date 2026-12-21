@@ -1,0 +1,13 @@
+{{ ansible_managed | comment }}
+
+# Keys that arrive through user-data (Proxmox --sshkeys) must not give root
+# access, otherwise the sudo password protects nothing. cloud-init marks them
+# in /root/.ssh/authorized_keys so they only say "log in as the user".
+# The keys baked into the image live in /etc/ssh/authorized_keys.d/root, which
+# sshd reads first (see 50-hardening.conf).
+disable_root: true
+
+# The default user (or the Proxmox ciuser) must enter a password for sudo.
+system_info:
+  default_user:
+    sudo: ["ALL=(ALL:ALL) ALL"]

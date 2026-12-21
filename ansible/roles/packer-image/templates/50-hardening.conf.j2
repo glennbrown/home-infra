@@ -1,0 +1,6 @@
+{{ ansible_managed | comment }}
+PermitRootLogin prohibit-password
+X11Forwarding no
+# Keys baked into the image are looked up first, so cloud-init cannot override
+# them with its "login as the user" marker in ~/.ssh/authorized_keys.
+AuthorizedKeysFile /etc/ssh/authorized_keys.d/%u .ssh/authorized_keys

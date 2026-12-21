@@ -1,0 +1,11 @@
+---
+roles:
+  # Jeff Geerling's roles
+  - src: geerlingguy.docker
+  - src: geerlingguy.security
+
+collections:
+  # Jeff Geerling's Collection
+  - name: geerlingguy.mac
+  # 1Password Connect
+  - name: onepassword.connect

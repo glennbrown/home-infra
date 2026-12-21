@@ -4,6 +4,7 @@
 testing*
 galaxy/roles
 galaxy/collections
+ansible-navigator.log
 
 # MacOS
 .DS_Store

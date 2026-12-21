@@ -1,0 +1,54 @@
+---
+- name: Configure apt sources
+  ansible.builtin.include_role: apt-mirror
+
+- name: Upgrade all packages
+  ansible.builtin.apt:
+    upgrade: dist
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name: {{ item }}
+    state: present
+  loop: "{{ apt_base_packages }}"
+
+# Runs the APT hook that builds the command-not-found database.
+- name: Refresh the package indexes
+  ansible.builtin.apt:
+    update_cache: true
+
+# Install snap's
+- name: Install snaps
+  community.general.snap:
+    name: "{{ item.name }}"
+    classic: "{{ item.classic }}"
+    state: present
+  loop:
+    - name: chezmoi
+      classic: true
+    - name: container-top
+      classic: false
+
+- name: Install root authorized key
+  ansible.posix.authorized_key:
+    user: root
+    state: present
+    key: "{{ ssh_publickey_root }}"
+    path: /etc/ssh/authorized_keys.d/root
+    manage_dir: true
+
+- name: Set Timezone
+  community.general.timezone:
+    name: "{{ ntp_timezone }}"
+
+- name: Configure cloud-init root login and sudo
+  ansible.builtin.template:
+    src: 99-proxmox.cfg.j2
+    dest: /etc/cloud/cloud.cfg.d/99-proxmox.cfg
+    mode: "0644"
+
+- name: Harden sshd
+  ansible.builtin.template:
+    src: 50-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/50-hardening.conf
+    mode: "0644"

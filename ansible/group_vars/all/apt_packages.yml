@@ -30,7 +30,6 @@ apt_base_packages:
   - gnupg2
   - golang
   - htop
-  - htop
   - iftop
   - imagemagick
   - inxi

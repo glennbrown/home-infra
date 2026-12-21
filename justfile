@@ -15,7 +15,7 @@ install-commit-hook:
 
 # Ansible Galaxy Roles/Collections
 ansible-galaxy-install:
-    ansible-galaxy install -r galaxy-requirements.yml --force
+    cd ansible && ansible-galaxy install -r requirements.yml --force
 
 # Bootstrap a new host
 bootstrap +HOST:
@@ -43,36 +43,6 @@ package-update HOST="":
         ansible-playbook update.yml --limit "{{ HOST }}"; \
     else \
         ansible-playbook update.yml; \
-    fi
-
-# git submodule - repo URL + optional local folder name
-add-submodule URL *NAME:
-    #!/usr/bin/env sh
-    if [ -z "{{ NAME }}" ]; then
-        # Extract repo name from URL if no name provided
-        basename=$(basename "{{ URL }}" .git)
-        git submodule add {{ URL }} "roles/${basename}"
-        git submodule update --init --recursive
-        git add .gitmodules "roles/${basename}"
-        git commit -m "Adds ${basename} as a submodule"
-    else
-        git submodule add {{ URL }} "roles/{{ NAME }}"
-        git submodule update --init --recursive
-        git add .gitmodules "roles/{{ NAME }}"
-        git commit -m "Adds {{ NAME }} as a submodule"
-    fi
-
-# git submodule - update to latest remote commit (optional submodule name, updates all if omitted)
-update-submodule *NAME:
-    #!/usr/bin/env sh
-    if [ -z "{{ NAME }}" ]; then
-        git submodule update --remote --merge
-        git add .
-        git commit -m "Updates all submodules to latest"
-    else
-        git submodule update --remote --merge "roles/{{ NAME }}"
-        git add "roles/{{ NAME }}"
-        git commit -m "Updates {{ NAME }} submodule to latest"
     fi
 
 # Ansible Vault Decrypt
